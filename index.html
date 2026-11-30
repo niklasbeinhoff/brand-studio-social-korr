@@ -65,7 +65,7 @@
 
   async function load() {
     if (file) return file;
-    const response = await fetch("korr.bin", { cache: "no-cache" });
+    const response = await fetch("index.bin", { cache: "no-cache" });
     if (!response.ok) throw new Error("load");
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (new TextDecoder().decode(bytes.subarray(0, MAGIC.length)) !== MAGIC) throw new Error("load");
